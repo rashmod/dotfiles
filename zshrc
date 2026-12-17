@@ -67,6 +67,12 @@ export NVM_DIR="$HOME/.nvm"
 # Use the theme inside your repo (adjust if your file lives elsewhere)
 if command -v oh-my-posh >/dev/null 2>&1 && [ -f "$DOTFILES_PATH/ohmyposh.toml" ]; then
   eval "$(oh-my-posh init zsh --config "$DOTFILES_PATH/ohmyposh.toml")"
+  if (( $+functions[_omp_get_prompt] )); then
+    functions[_omp_get_prompt_orig]=$functions[_omp_get_prompt]
+    _omp_get_prompt() {
+      _omp_get_prompt_orig "$@" --config "$DOTFILES_PATH/ohmyposh.toml"
+    }
+  fi
 fi
 
 ##### Command timing ###########################################################
@@ -194,3 +200,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # Added by Antigravity
 export PATH="/Users/bhushanalhat/.antigravity/antigravity/bin:$PATH"
 export PATH="/Library/TeX/texbin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/bhushanalhat/.local/bin:$PATH"
